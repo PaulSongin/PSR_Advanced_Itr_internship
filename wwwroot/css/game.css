@@ -88,6 +88,16 @@ body {
   transform: rotate(-1deg);
 }
 
+.drag-row.is-dragging {
+  opacity: 0.45;
+}
+
+.drag-row.is-drop-target {
+  background-color: #fef3c7;
+  outline: 2px dashed #1c1917;
+  outline-offset: -2px;
+}
+
 @keyframes cardFlipIn {
   0% {
     opacity: 0;

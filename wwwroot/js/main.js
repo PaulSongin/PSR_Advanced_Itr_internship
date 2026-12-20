@@ -5,6 +5,7 @@ import { renderHmacBar } from "./hmacBar.js";
 import { openVerifyModal } from "./hmacVerifier.js";
 import { renderMoveGrid } from "./moveGrid.js";
 import { openRulesModal } from "./rulesView.js";
+import { openSettingsModal } from "./settingsModal.js";
 import { getState, setActiveRound, setBusy, setLastResult, setMoves } from "./state.js";
 
 function updateHeaderPill() {
@@ -74,11 +75,22 @@ async function handleMoveSelect(playerMoveIndex) {
   }
 }
 
+async function handleApplyMoves(newMoves) {
+  setMoves(newMoves);
+  setLastResult(null);
+  setActiveRound(null, null);
+  updateHeaderPill();
+  renderArena();
+  await beginNewRound();
+  renderArena();
+  showToast(`Updated to ${newMoves.length} moves`, "success");
+}
+
 function wirePlaceholderButtons() {
   byId("btn-rules")?.addEventListener("click", () =>
     openRulesModal(getState().moves));
   byId("btn-settings")?.addEventListener("click", () =>
-    showToast("Settings and drag-n-drop will be added in step 2.4", "info"));
+    openSettingsModal(getState().moves, handleApplyMoves));
   byId("btn-ai")?.addEventListener("click", () =>
     showToast("AI bot will be added in step 2.5", "info"));
 }
