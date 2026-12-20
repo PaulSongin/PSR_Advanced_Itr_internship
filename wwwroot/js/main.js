@@ -2,7 +2,9 @@ import { fetchDefaults, playRound, startRound } from "./api.js";
 import { renderBattleStage } from "./battleStage.js";
 import { byId, showToast } from "./dom.js";
 import { renderHmacBar } from "./hmacBar.js";
+import { openVerifyModal } from "./hmacVerifier.js";
 import { renderMoveGrid } from "./moveGrid.js";
+import { openRulesModal } from "./rulesView.js";
 import { getState, setActiveRound, setBusy, setLastResult, setMoves } from "./state.js";
 
 function updateHeaderPill() {
@@ -25,7 +27,7 @@ function renderArena() {
     onSelectMove: handleMoveSelect,
   });
   renderBattleStage(state.lastResult, {
-    onVerifyClick: () => showToast("HMAC verifier will be added in step 2.3", "info"),
+    onVerifyClick: (result) => openVerifyModal(result),
   });
 }
 
@@ -60,7 +62,7 @@ async function handleMoveSelect(playerMoveIndex) {
     setLastResult(result);
     setActiveRound(null, null);
     renderBattleStage(result, {
-      onVerifyClick: () => showToast("HMAC verifier will be added in step 2.3", "info"),
+      onVerifyClick: (r) => openVerifyModal(r),
     });
     await beginNewRound();
   } catch (err) {
@@ -74,7 +76,7 @@ async function handleMoveSelect(playerMoveIndex) {
 
 function wirePlaceholderButtons() {
   byId("btn-rules")?.addEventListener("click", () =>
-    showToast("Rules table will be added in step 2.3", "info"));
+    openRulesModal(getState().moves));
   byId("btn-settings")?.addEventListener("click", () =>
     showToast("Settings and drag-n-drop will be added in step 2.4", "info"));
   byId("btn-ai")?.addEventListener("click", () =>
