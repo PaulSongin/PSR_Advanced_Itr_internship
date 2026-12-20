@@ -1,3 +1,4 @@
+import { openAiModal } from "./aiChat.js";
 import { fetchDefaults, playRound, startRound } from "./api.js";
 import { renderBattleStage } from "./battleStage.js";
 import { byId, showToast } from "./dom.js";
@@ -92,7 +93,7 @@ function wirePlaceholderButtons() {
   byId("btn-settings")?.addEventListener("click", () =>
     openSettingsModal(getState().moves, handleApplyMoves));
   byId("btn-ai")?.addEventListener("click", () =>
-    showToast("AI bot will be added in step 2.5", "info"));
+    openAiModal(() => getState().moves));
 }
 
 async function init() {

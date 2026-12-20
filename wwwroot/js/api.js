@@ -44,3 +44,14 @@ export function fetchRandomNames(exclude, count = 1) {
     body: JSON.stringify({ exclude, count }),
   });
 }
+
+export function fetchAiStatus() {
+  return requestJson("/api/ai/status", { method: "GET" });
+}
+
+export function askAiHelper(question, moves) {
+  return requestJson("/api/ai/ask", {
+    method: "POST",
+    body: JSON.stringify({ question, moves }),
+  });
+}
